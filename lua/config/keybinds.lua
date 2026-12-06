@@ -1,3 +1,18 @@
-vim.g.mapleader = " "
-vim.keymap.set("n", "<leader>cd", vim.cmd.Ex)
 
+
+local map = vim.keymap.set
+
+
+map("n", "<leader>cd", vim.cmd.Ex)
+map('t', '<Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
+
+
+
+
+--Telescope--
+local builtin = require('telescope.builtin')
+vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
+vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
+vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
+-------------
