@@ -78,17 +78,16 @@ vim.pack.add({
 	--Telescope--
 	"https://github.com/nvim-lua/plenary.nvim",      --dependency for telescope
 	"https://github.com/nvim-telescope/telescope.nvim", --dependencies: plenary
-	"https://github.com/nvim-telescope/telescope-fzf-native.nvim",
+	--"https://github.com/nvim-telescope/telescope-fzf-native.nvim", --faster C version of telescope with other commands
 	-- Treesitter --
-	{ src = "https://github.com/nvim-treesitter/nvim-treesitter",             version = "master" },
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter",             version = "main" },
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
 	{ src = "https://github.com/ThePrimeagen/harpoon",                        version = "harpoon2" },
-	"https://github.com//nvim-treesitter/nvim-treesitter-context",
+	"https://github.com/nvim-treesitter/nvim-treesitter-context",
 	--LATEX
 	"https://github.com/lervag/vimtex",
 	"https://github.com/sirver/ultisnips",
-	--MAYBE??--
-	"https://github.com/ojroques/vim-oscyank", --For ssh tunnelling and copying to clipboard
+	--------
 	"https://github.com/tpope/vim-fugitive", -- Git plugin
 	--LSP and autocompletion-
 	"https://github.com/neovim/nvim-lspconfig",
@@ -100,15 +99,14 @@ vim.pack.add({
 })
 
 
+vim.cmd.packadd('nvim.undotree')
 
-
+require("lualine").setup()
 require("plugins.harpoon")
 require("plugins.telescope")
+require("plugins.treesitter")
 require("plugins.lsp")
-require("blink.cmp").setup({
-  keymap = { preset = "default" },   -- <C-y> accepts, <C-n>/<C-p> move, <C-space> opens
-  fuzzy = { implementation = "prefer_rust_with_warning" },
-})
+require("plugins.blink")
 
 require('config.keybinds')
 
@@ -117,6 +115,8 @@ require('config.keybinds')
 -----------------------------------
 --vim.cmd.colorscheme("nordfox")
 vim.cmd.colorscheme("tokyonight")
+vim.api.nvim_set_hl(0, "Normal", { bg = "none"})
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none"})
 
 require("lualine").setup({ opts = { theme = 'tokyonight' } })
 --------------------------------

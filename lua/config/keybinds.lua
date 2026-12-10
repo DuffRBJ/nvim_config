@@ -2,11 +2,17 @@
 
 local map = vim.keymap.set
 
-
+--Explorer
 map("n", "<leader>cd", vim.cmd.Ex)
+
+--Exit terminal mode
 map('t', '<Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
 
+--create new tab
+map("n", "<leader>tt", "<cmd>tabnew<CR>")
 
+--open neovim default undotree
+map("n", "<leader>u", vim.cmd.Undotree, { desc = 'Toggle undo tree'})
 
 
 --Telescope--

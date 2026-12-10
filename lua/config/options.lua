@@ -4,11 +4,14 @@ vim.opt.relativenumber = true
 
 vim.opt.shiftwidth =4
 
-
-local function enable_transparency()
-    vim.api.nvim_set_hl(0, "Normal", { bg = "none"})
-end
+vim.opt.wrap = false
 
 
+--rely on undofile, not swapfiles or backups
+vim.opt.swapfile = false
+vim.opt.backup = false
+vim.opt.undofile = true
 
+vim.opt.hlsearch=false
+vim.opt.incsearch=true
 
